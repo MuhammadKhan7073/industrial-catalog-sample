@@ -76,6 +76,7 @@
    "group": "mooring",
    "name": "Bow shackle, bolt type",
    "drawing": "bow",
+   "model": "shackle",
    "industries": [
     "Offshore",
     "Shipyard",

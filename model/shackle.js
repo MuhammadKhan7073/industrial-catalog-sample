@@ -94,7 +94,7 @@ window.shackle3d=(box,{auto=true}={})=>{
   const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d'),f=x.createRadialGradient(64,64,4,64,64,64);f.addColorStop(0,'rgba(20,38,43,.5)');f.addColorStop(.45,'rgba(20,38,43,.2)');f.addColorStop(1,'rgba(20,38,43,0)');x.fillStyle=f;x.fillRect(0,0,128,128);
   const floor=new Mesh(new PlaneGeometry(8,3.8),new MeshBasicMaterial({map:new CanvasTexture(k),transparent:true,depthWrite:false,toneMapped:false}));floor.rotation.x=-Math.PI/2;floor.position.set(.3,-ear-.02,0);g.add(floor);
   let yaw=-.6,pitch=.2,v=0,on=auto,held=null,seen=true,raf=0,last=0;
-  const draw=()=>{g.rotation.y=yaw;const d=16.2;cam.position.set(0,2.05+d*Math.sin(pitch),d*Math.cos(pitch));cam.lookAt(0,2.05,0);r.render(s,cam)};
+  const draw=()=>{g.rotation.y=yaw;const d=16.2+5*Math.max(0,pitch-.2);cam.position.set(0,2.05+d*Math.sin(pitch),d*Math.cos(pitch));cam.lookAt(0,2.05,0);r.render(s,cam)};
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
   const step=t=>{raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(on)yaw+=dt*.32;else if(held===null){yaw+=v*dt;v*=Math.exp(-dt*4);if(Math.abs(v)<.01)v=0}draw();if(on||v)go()};
   const go=()=>{if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
